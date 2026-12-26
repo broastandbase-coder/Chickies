@@ -1,181 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Luckiest+Guy&family=Oswald:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
-@source "../../node_modules/streamdown/dist/*.js";
-@source "../../node_modules/@streamdown/code/dist/*.js";
-@source "../../node_modules/@streamdown/mermaid/dist/*.js";
-@source "../../node_modules/@streamdown/math/dist/*.js";
 
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-}
-
-:root {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-600);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.015 65);
-  --secondary: oklch(0.98 0.001 286.375);
-  --secondary-foreground: oklch(0.4 0.015 65);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.141 0.005 285.823);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.623 0.214 259.815);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.235 0.015 65);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.623 0.214 259.815);
-}
-
-.dark {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.85 0.005 65);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.85 0.005 65);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.85 0.005 65);
-  --secondary: oklch(0.24 0.006 286.033);
-  --secondary-foreground: oklch(0.7 0.005 65);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground:  oklch(0.92 0.005 65);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.488 0.243 264.376);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.85 0.005 65);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground:  oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.488 0.243 264.376);
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-  button:not(:disabled),
-  [role="button"]:not([aria-disabled="true"]),
-  [type="button"]:not(:disabled),
-  [type="submit"]:not(:disabled),
-  [type="reset"]:not(:disabled),
-  a[href],
-  select:not(:disabled),
-  input[type="checkbox"]:not(:disabled),
-  input[type="radio"]:not(:disabled) {
-    @apply cursor-pointer;
-  }
-}
-
-@layer components {
-  /**
-   * Custom container utility that centers content and adds responsive padding.
-   *
-   * This overrides Tailwind's default container behavior to:
-   * - Auto-center content (mx-auto)
-   * - Add responsive horizontal padding
-   * - Set max-width for large screens
-   *
-   * Usage: <div className="container">...</div>
-   *
-   * For custom widths, use max-w-* utilities directly:
-   * <div className="max-w-6xl mx-auto px-4">...</div>
-   */
-  .container {
-    width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1rem; /* 16px - mobile padding */
-    padding-right: 1rem;
-  }
-
-  .flex {
-    min-height: 0;
-    min-width: 0;
-  }
-
-  @media (min-width: 640px) {
-    .container {
-      padding-left: 1.5rem; /* 24px - tablet padding */
-      padding-right: 1.5rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .container {
-      padding-left: 2rem; /* 32px - desktop padding */
-      padding-right: 2rem;
-      max-width: 1280px; /* Standard content width */
-    }
-  }
-}
+:root { --cream:#fff3df; --paper:#fffaf2; --orange:#f4511e; --orange-dark:#d83a10; --red:#9f221b; --charcoal:#221b18; --muted:#7e6c5d; --yellow:#f3b523; --green:#187b4b; --line:rgba(34,27,24,.14); --shadow:0 20px 60px rgba(81,43,19,.13); }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--cream); color:var(--charcoal); font-family:'Space Grotesk',sans-serif; }
+button,input,textarea { font:inherit; } button { cursor:pointer; } a { color:inherit; text-decoration:none; }
+img { display:block; max-width:100%; }
+.site-header { position:fixed; z-index:50; top:18px; left:0; right:0; padding:0 28px; }
+.header-inner { max-width:1240px; height:72px; margin:auto; padding:8px 12px 8px 18px; display:flex; align-items:center; gap:28px; background:rgba(255,250,242,.77); border:1px solid rgba(255,255,255,.8); border-radius:25px; box-shadow:0 14px 35px rgba(83,49,26,.12); backdrop-filter:blur(18px); }
+.logo { display:flex; align-items:center; gap:4px; min-width:max-content; font-family:'Luckiest Guy',cursive; font-size:20px; letter-spacing:.02em; color:var(--red); }
+.logo img { width:52px; height:52px; object-fit:contain; border-radius:50%; mix-blend-mode:multiply; }
+.logo span { display:none; }.logo-small img { width:44px; height:44px; }
+.desktop-nav { display:flex; align-items:center; gap:4px; flex:1; }.desktop-nav a { padding:12px 14px; border-radius:999px; font-family:Oswald,sans-serif; text-transform:uppercase; font-size:12px; letter-spacing:.08em; color:#5e4c42; transition:.18s ease; }.desktop-nav a:hover,.desktop-nav a.active { background:var(--orange); color:#fffaf2; }
+.header-actions { display:flex; align-items:center; gap:10px; }.account-button,.cart-button { width:38px; height:38px; display:grid; place-items:center; border:0; background:transparent; color:var(--charcoal); position:relative; }.cart-button b { position:absolute; top:-3px; right:-3px; width:17px; height:17px; display:grid; place-items:center; background:var(--red); color:#fff; font-size:10px; border-radius:50%; font-family:Oswald,sans-serif; }.header-order,.button { display:inline-flex; align-items:center; justify-content:center; gap:9px; border:0; border-radius:999px; padding:14px 20px; font-family:'Libre Baskerville',serif; font-size:12px; transition:transform .18s, background .18s; }.header-order { background:var(--red); color:#fff; padding:12px 16px; }.button:hover,.header-order:hover { transform:translateY(-2px); }.button-orange { background:var(--orange); color:#fff; }.button-cream { background:var(--cream); color:var(--red); }.button-green { background:var(--green); color:#fff; }.button.full { width:100%; }.mobile-menu { display:none; border:0; background:transparent; }
+.eyebrow { display:block; font:500 11px Oswald,sans-serif; text-transform:uppercase; letter-spacing:.17em; color:var(--orange); }.hero { min-height:790px; max-width:1440px; margin:auto; padding:145px 7vw 76px; display:grid; grid-template-columns:.92fr 1.08fr; align-items:center; gap:42px; overflow:hidden; }.hero-copy { position:relative; z-index:2; padding-left:2vw; }.hero h1,.page-intro h1,.final-cta h2 { margin:18px 0 18px; font:normal clamp(62px,8vw,122px)/.82 'Luckiest Guy',cursive; letter-spacing:-.03em; color:var(--charcoal); }.hero h1 em,.page-intro h1 em,.final-cta h2 em,.section-heading h2 em,.deal-copy h2 em,.story-copy h2 em { color:var(--orange); font-style:normal; }.hero-copy p { max-width:390px; color:var(--muted); font-size:17px; line-height:1.6; }.hero-actions { display:flex; align-items:center; gap:22px; margin-top:32px; }.text-link { display:inline-flex; align-items:center; gap:8px; color:var(--red); font:700 12px 'Libre Baskerville',serif; border-bottom:1px solid rgba(159,34,27,.3); padding-bottom:4px; }.hero-meta { display:flex; gap:22px; margin-top:45px; color:var(--muted); font:500 11px Oswald,sans-serif; text-transform:uppercase; letter-spacing:.08em; }.hero-meta span { display:flex; align-items:center; gap:8px; }.hero-art { position:relative; min-height:540px; }.hero-art img { height:560px; width:100%; object-fit:cover; border-radius:48% 48% 18px 18px; box-shadow:var(--shadow); filter:saturate(1.07); }.hero-art:after { content:""; position:absolute; inset:20px -18px -16px 20px; border:2px solid var(--orange); border-radius:48% 48% 18px 18px; z-index:-1; }.hero-sticker { position:absolute; top:25px; left:-36px; z-index:2; width:110px; height:110px; display:grid; place-items:center; text-align:center; border-radius:50%; transform:rotate(-12deg); background:var(--yellow); color:var(--red); font:22px/.84 'Luckiest Guy',cursive; box-shadow:8px 12px 0 var(--red); }.hero-sticker strong { font-size:30px; }.hero-caption { position:absolute; bottom:24px; right:18px; display:flex; gap:13px; align-items:center; color:#fff; font:12px Oswald,sans-serif; letter-spacing:.1em; }.hero-caption span:first-child { color:var(--yellow); }.ticker { display:flex; justify-content:space-around; gap:20px; padding:17px 5vw; background:var(--red); color:var(--cream); font:500 13px Oswald,sans-serif; letter-spacing:.14em; transform:rotate(-1.5deg) scale(1.02); }.section { max-width:1180px; margin:auto; padding:110px 30px; }.section-heading { display:flex; align-items:end; justify-content:space-between; margin-bottom:38px; }.section-heading h2,.deal-copy h2,.story-copy h2 { margin:14px 0 0; font:normal clamp(46px,5vw,74px)/.85 'Luckiest Guy',cursive; }.product-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }.product-card { background:rgba(255,250,242,.75); border:1px solid rgba(255,255,255,.85); border-radius:24px; overflow:hidden; box-shadow:0 14px 34px rgba(76,42,24,.08); transition:transform .25s ease, box-shadow .25s ease; }.product-card:hover { transform:translateY(-8px) rotate(-.3deg); box-shadow:var(--shadow); }.product-image { height:215px; position:relative; overflow:hidden; }.product-image img { width:100%; height:100%; object-fit:cover; transition:transform .4s ease; }.product-card:hover .product-image img { transform:scale(1.05); }.tag { position:absolute; top:14px; left:14px; padding:7px 10px; background:var(--yellow); color:var(--red); border-radius:999px; font:500 10px Oswald,sans-serif; text-transform:uppercase; letter-spacing:.1em; }.product-info { padding:18px; display:flex; min-height:150px; flex-direction:column; justify-content:space-between; }.product-info h3 { margin:0; font-size:18px; }.product-info p { margin:8px 0 0; font-size:12px; line-height:1.5; color:var(--muted); }.product-bottom { display:flex; align-items:center; justify-content:space-between; margin-top:18px; }.product-bottom strong { color:var(--red); font:700 15px 'Libre Baskerville',serif; }.add-button { display:inline-flex; align-items:center; gap:6px; border:1px solid rgba(244,81,30,.35); border-radius:999px; padding:9px 12px; background:transparent; color:var(--orange); font:500 11px Oswald,sans-serif; text-transform:uppercase; letter-spacing:.08em; }.add-button:hover,.add-button.added { background:var(--orange); color:#fff; }.add-button.added { animation:pop .8s ease; }@keyframes pop { 50% { transform:scale(1.08); } }
+.deal-banner { max-width:1300px; margin:20px auto 110px; padding:75px 7vw; min-height:475px; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:50px; background:var(--orange); color:#fff; overflow:hidden; position:relative; }.deal-banner:before { content:""; position:absolute; width:500px; height:500px; right:-120px; top:-220px; border:70px solid rgba(255,243,223,.16); border-radius:50%; }.deal-copy { position:relative; z-index:1; }.deal-copy .eyebrow { color:var(--yellow); }.deal-copy h2 { color:#fff; }.deal-copy p { max-width:380px; line-height:1.6; color:#ffe4c5; }.deal-image { position:relative; }.deal-image img { width:100%; height:330px; object-fit:cover; border-radius:50% 24px 50% 24px; transform:rotate(4deg); box-shadow:12px 14px 0 rgba(126,28,17,.35); }.deal-price { position:absolute; right:-10px; bottom:-20px; width:125px; height:125px; display:grid; place-items:center; align-content:center; text-align:center; background:var(--yellow); color:var(--red); border-radius:50%; transform:rotate(9deg); font:34px 'Luckiest Guy',cursive; }.deal-price span { display:block; font:11px Oswald,sans-serif; text-transform:uppercase; letter-spacing:.08em; }.kitchen-story { max-width:1180px; padding:40px 30px 110px; margin:auto; display:grid; grid-template-columns:1.1fr .9fr; gap:90px; align-items:center; }.story-image img { width:100%; height:460px; object-fit:cover; border-radius:24px 120px 24px 120px; }.story-copy p { color:var(--muted); line-height:1.7; max-width:390px; margin:26px 0; }.reviews-strip { max-width:1180px; margin:0 auto 110px; padding:48px; display:flex; align-items:center; gap:28px; background:var(--paper); border-left:8px solid var(--orange); }.review-mark { font:110px/.7 Georgia,serif; color:var(--orange); }.stars { color:var(--yellow); letter-spacing:.16em; }.reviews-strip blockquote { max-width:650px; margin:12px 0; font:22px/1.4 'Libre Baskerville',serif; }.reviewer { font-size:12px; color:var(--muted); }.reviews-strip .text-link { margin-left:auto; }.final-cta { padding:120px 20px 140px; text-align:center; background:var(--paper); }.final-cta h2 { font-size:clamp(64px,9vw,126px); }.footer { background:var(--charcoal); color:var(--cream); padding:70px 7vw 25px; }.footer-main { max-width:1180px; margin:auto; display:grid; grid-template-columns:1.5fr .8fr .9fr 1.2fr; gap:45px; }.footer .logo { color:var(--cream); }.footer .logo img { mix-blend-mode:normal; }.footer p { color:#bca99b; line-height:1.6; font-size:13px; }.footer h4 { margin:7px 0 18px; font:500 12px Oswald,sans-serif; text-transform:uppercase; letter-spacing:.14em; color:var(--yellow); }.footer-main a,.footer-main span { display:block; margin:0 0 12px; color:#d2c1b4; font-size:13px; }.socials { display:flex; gap:8px; margin-top:24px; }.socials a { width:34px; height:34px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.2); border-radius:50%; }.footer-order { padding:25px; background:var(--red); border-radius:22px; }.footer-order h3 { margin:12px 0 20px; font:32px 'Luckiest Guy',cursive; }.footer-bottom { max-width:1180px; margin:60px auto 0; padding-top:18px; border-top:1px solid rgba(255,255,255,.13); display:flex; justify-content:space-between; color:#8e7d72; font:11px Oswald,sans-serif; text-transform:uppercase; letter-spacing:.08em; }
+.inner-page { max-width:1180px; min-height:780px; margin:auto; padding:190px 30px 110px; }.page-intro { max-width:700px; }.page-intro p { max-width:560px; color:var(--muted); font-size:17px; line-height:1.65; }.page-intro.compact h1 { font-size:82px; }.menu-toolbar { margin:85px 0 32px; display:flex; justify-content:space-between; align-items:center; gap:20px; border-bottom:1px solid var(--line); padding-bottom:18px; }.category-pills { display:flex; gap:8px; flex-wrap:wrap; }.category-pills button,.search-button { border:1px solid var(--line); background:transparent; border-radius:999px; padding:10px 15px; color:var(--muted); font:500 11px Oswald,sans-serif; text-transform:uppercase; letter-spacing:.08em; }.category-pills button.selected,.category-pills button:hover { background:var(--red); border-color:var(--red); color:#fff; }.search-button { display:flex; gap:8px; align-items:center; }.menu-grid { grid-template-columns:repeat(3,1fr); }.content-page { min-height:760px; }.content-page .page-intro { max-width:760px; }.content-page .page-intro h1 { font-size:clamp(70px,9vw,126px); }.simple-page-actions { margin-top:38px; display:flex; align-items:center; gap:30px; flex-wrap:wrap; }.contact-details { display:flex; gap:20px; flex-wrap:wrap; color:var(--muted); font-size:13px; }.contact-details span { display:flex; align-items:center; gap:7px; }
+.drawer-backdrop { position:fixed; inset:0; background:rgba(34,27,24,.35); backdrop-filter:blur(6px); z-index:100; }.mobile-drawer,.cart-drawer { width:min(390px,92vw); height:100%; background:var(--paper); padding:28px; box-shadow:var(--shadow); animation:slide .25s ease; }.mobile-drawer { animation-name:slideLeft; }.drawer-top { display:flex; align-items:center; justify-content:space-between; }.drawer-top button { border:0; background:transparent; }.drawer-links { display:grid; gap:8px; margin:70px 0 35px; }.drawer-links a { display:flex; justify-content:space-between; padding:15px 0; border-bottom:1px solid var(--line); font:18px Oswald,sans-serif; text-transform:uppercase; letter-spacing:.08em; color:var(--red); }.drawer-note { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:12px; margin-top:25px; }.cart-drawer { position:absolute; right:0; }.cart-items { margin:35px 0; }.cart-line { display:flex; gap:12px; align-items:center; padding:14px 0; border-bottom:1px solid var(--line); }.cart-line img { width:55px; height:55px; border-radius:12px; object-fit:cover; }.cart-line h4 { margin:0 0 4px; font-size:13px; }.cart-line span { color:var(--muted); font-size:11px; }.line-actions { margin-left:auto; display:flex; gap:4px; }.line-actions button { width:27px; height:27px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; background:transparent; }.cart-total,.summary-total { display:flex; justify-content:space-between; padding:18px 0; border-top:1px solid var(--charcoal); border-bottom:1px solid var(--line); }.cart-total strong,.summary-total strong { color:var(--red); font:700 16px 'Libre Baskerville',serif; }.fine-print { color:var(--muted); font-size:11px; line-height:1.5; }.empty-cart { min-height:65vh; display:grid; place-items:center; align-content:center; gap:10px; text-align:center; color:var(--muted); }.empty-cart h3 { color:var(--charcoal); margin:8px 0 0; }.empty-cart p { margin:0 0 14px; }.empty-cart svg { color:var(--orange); }.checkout-layout { display:grid; grid-template-columns:1.3fr .7fr; gap:28px; margin-top:85px; }.checkout-form,.order-summary,.success-panel { background:var(--paper); padding:28px; border:1px solid rgba(255,255,255,.8); border-radius:24px; }.form-section { padding-bottom:30px; margin-bottom:30px; border-bottom:1px solid var(--line); }.form-section h3 { font:20px 'Luckiest Guy',cursive; margin:0 0 20px; color:var(--red); }.method-switch { display:flex; gap:10px; }.method-switch button { display:flex; align-items:center; gap:9px; border:1px solid var(--line); background:transparent; border-radius:14px; padding:14px 18px; color:var(--muted); }.method-switch button.selected { background:var(--orange); color:#fff; border-color:var(--orange); }.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }.form-grid label { display:grid; gap:7px; color:var(--muted); font-size:12px; }.form-grid .wide { grid-column:1/-1; }.form-grid input,.form-grid textarea { width:100%; padding:13px 14px; border:1px solid var(--line); background:var(--cream); border-radius:10px; outline-color:var(--orange); }.order-summary { height:max-content; position:sticky; top:120px; }.order-summary h2 { margin:8px 0 25px; font:44px 'Luckiest Guy',cursive; }.summary-line { display:flex; justify-content:space-between; gap:12px; padding:13px 0; border-bottom:1px solid var(--line); font-size:12px; }.summary-line strong { font-family:'Libre Baskerville',serif; color:var(--red); }.success-panel { max-width:650px; margin:80px auto 0; text-align:center; padding:70px 35px; }.success-icon { width:60px; height:60px; display:grid; place-items:center; margin:0 auto 18px; background:var(--green); color:#fff; border-radius:50%; }.success-panel h2 { font:52px 'Luckiest Guy',cursive; margin:12px 0; }.success-panel p { color:var(--muted); line-height:1.6; max-width:420px; margin:0 auto 28px; }
+.admin-page { min-height:100vh; display:grid; grid-template-columns:240px 1fr; background:#f1e8dc; }.admin-sidebar { padding:28px 18px; background:var(--charcoal); color:var(--cream); display:flex; flex-direction:column; gap:8px; }.admin-sidebar .admin-label { margin:48px 12px 14px; color:var(--yellow); font:11px Oswald,sans-serif; text-transform:uppercase; letter-spacing:.15em; }.admin-sidebar button,.admin-exit { border:0; background:transparent; color:#bca99b; text-align:left; padding:12px; display:flex; justify-content:space-between; align-items:center; border-radius:10px; font:13px Oswald,sans-serif; }.admin-sidebar button.selected,.admin-sidebar button:hover { background:var(--red); color:#fff; }.admin-exit { margin-top:auto; color:var(--cream); }.admin-main { padding:55px 5vw; }.admin-top { display:flex; justify-content:space-between; align-items:start; }.admin-top h1 { margin:12px 0 0; font:52px 'Luckiest Guy',cursive; }.admin-user { display:flex; align-items:center; gap:10px; }.admin-user>span { display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:var(--orange); color:#fff; font:14px Oswald,sans-serif; }.admin-user div { display:grid; gap:2px; font-size:12px; }.admin-user small { color:var(--muted); }.admin-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:52px 0 24px; }.admin-stats>div,.admin-card { background:var(--paper); border-radius:18px; padding:22px; border:1px solid rgba(255,255,255,.7); }.admin-stats span,.admin-stats small { display:block; color:var(--muted); font-size:11px; }.admin-stats strong { display:block; margin:13px 0 6px; font:37px 'Luckiest Guy',cursive; color:var(--red); }.admin-stats small.up { color:var(--green); }.admin-grid { display:grid; grid-template-columns:1.6fr .8fr; gap:18px; }.admin-card-head { display:flex; justify-content:space-between; align-items:start; margin-bottom:20px; }.admin-card h2 { margin:7px 0 0; font:30px 'Luckiest Guy',cursive; }.admin-card-head button { display:flex; gap:5px; align-items:center; border:0; background:transparent; color:var(--red); font-size:12px; }.order-row { display:grid; grid-template-columns:.75fr 1fr 1.2fr .7fr .8fr; gap:10px; align-items:center; padding:15px 0; border-top:1px solid var(--line); font-size:12px; }.order-number { color:var(--red); font-family:Oswald,sans-serif; }.order-row b { font-family:'Libre Baskerville',serif; font-size:11px; }.status { justify-self:end; padding:6px 8px; border-radius:999px; font:10px Oswald,sans-serif; text-transform:uppercase; }.status.preparing { background:#ffe4af; color:#9a5b00; }.status.confirmed { background:#d8efdf; color:var(--green); }.quick-action { width:100%; display:flex; align-items:center; gap:10px; padding:16px 0; background:transparent; border:0; border-bottom:1px solid var(--line); color:var(--red); text-align:left; font:14px Oswald,sans-serif; }.quick-action svg { width:18px; height:18px; padding:3px; background:var(--orange); color:#fff; border-radius:50%; }
+@keyframes slide { from{transform:translateX(100%)} to{transform:translateX(0)} } @keyframes slideLeft { from{transform:translateX(-100%)} to{transform:translateX(0)} }
+@media (max-width:900px){.desktop-nav,.header-order,.account-button{display:none}.mobile-menu{display:block}.header-inner{justify-content:space-between}.site-header{padding:0 12px}.hero{grid-template-columns:1fr;padding:130px 24px 60px;min-height:auto}.hero-copy{padding:0}.hero h1{font-size:80px}.hero-art{min-height:auto;margin-top:15px}.hero-art img{height:400px}.hero-sticker{left:5px}.product-grid,.menu-grid{grid-template-columns:repeat(2,1fr)}.deal-banner{grid-template-columns:1fr;margin:10px 14px 70px;padding:55px 28px}.kitchen-story{grid-template-columns:1fr;gap:35px;padding:20px 24px 70px}.reviews-strip{margin:0 24px 70px;display:grid;gap:15px;padding:30px}.reviews-strip .text-link{margin-left:0}.footer-main{grid-template-columns:1fr 1fr}.footer-order{grid-column:1/-1}.checkout-layout{grid-template-columns:1fr}.order-summary{position:static}.admin-page{grid-template-columns:1fr}.admin-sidebar{display:none}.admin-main{padding:35px 20px}.admin-stats{grid-template-columns:repeat(2,1fr)}.admin-grid{grid-template-columns:1fr}.order-row{grid-template-columns:.7fr 1fr .8fr .7fr}.order-row span:nth-child(3){display:none}.status{justify-self:start}}
+@media (max-width:560px){.header-inner{height:62px}.logo img{width:46px;height:46px}.hero h1,.page-intro h1{font-size:66px}.hero-copy p{font-size:15px}.hero-meta{display:grid;gap:9px;margin-top:30px}.hero-art img{height:300px}.ticker{overflow:hidden;justify-content:flex-start;white-space:nowrap;gap:36px;font-size:11px}.section{padding:75px 20px}.section-heading{display:block}.section-heading .text-link{margin-top:25px}.product-grid,.menu-grid{grid-template-columns:1fr}.deal-image img{height:240px}.story-image img{height:280px;border-radius:20px 75px 20px 75px}.reviews-strip blockquote{font-size:17px}.footer{padding:55px 24px 22px}.footer-main{grid-template-columns:1fr 1fr;gap:28px}.footer-main>div:first-child,.footer-order{grid-column:1/-1}.footer-bottom{display:grid;gap:9px;margin-top:35px}.inner-page{padding:145px 20px 75px}.page-intro.compact h1{font-size:66px}.menu-toolbar{display:block;margin:55px 0 25px}.category-pills{margin-bottom:17px;flex-wrap:nowrap;overflow:auto;padding-bottom:4px}.category-pills button{white-space:nowrap}.search-button{width:100%;justify-content:center}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.checkout-form,.order-summary,.success-panel{padding:22px}.admin-top{display:block}.admin-top h1{font-size:42px}.admin-user{margin-top:20px}.admin-stats{gap:9px}.admin-stats>div{padding:15px}.admin-stats strong{font-size:28px}.order-row{grid-template-columns:.7fr 1fr .7fr;font-size:11px}.order-row b{display:none}.hero-actions{align-items:flex-start;flex-direction:column}.header-actions{gap:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.product-card,.product-image img,.button,.header-order{transition:none}.add-button.added{animation:none}}
