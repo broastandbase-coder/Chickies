@@ -16,11 +16,11 @@
 - Deals: visual deal cards, responsive 3-column desktop / 1-column mobile.
 - Contact: illustrated food-themed background, red-orange hero, form, WhatsApp CTA, contact details, map area.
 - About, gallery, FAQ, blog and reviews: coherent matching pages with editable-looking content structures.
-- Checkout: delivery/pickup, customer details, transparent totals, delivery-charge disclaimer, order confirmation, WhatsApp prefilled order message.
+- Checkout: three-way pill handoff selector for Delivery, Take away and Dine in; collect the information relevant to the selected option, with transparent totals, delivery-charge disclaimer, order confirmation and WhatsApp prefilled order message.
 
 ## Admin
 - Private /admin route not linked from public navigation and excluded from routes manifest.
-- Authenticated admin foundation with dashboard overview and content/order management surfaces.
+- Authenticated admin foundation with dashboard overview and usable session-local content-management surfaces for menu products, categories, deals and blog posts, plus orders and other management sections.
 - Include loading, empty, error, confirmation and success states; no fake successful persistence.
 
 ## Data and integrations
